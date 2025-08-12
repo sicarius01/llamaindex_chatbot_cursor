@@ -1,0 +1,47 @@
+ollama:
+  host: "http://localhost"
+  port: 11434
+  model: "qwen3:4b"
+  embeddings_model: "nomic-embed-text"
+  request_timeout: 600  # 초 단위, 10분
+
+vector_store:
+  type: "chromadb"
+  path: "./data/chroma_db"
+
+data:
+  # 단일 경로 또는 다중 경로 배열 중 하나만 사용하세요.
+  schema_path: "./data/schema_docs"
+  schema_paths: []
+
+agent:
+  verbose: true
+  max_context_messages: 5
+  similarity_top_k: 3
+  system_prompt: |
+  strip_think_block: true
+  show_sources: true
+    당신은 사내 문서와 DB 스키마 정보를 바탕으로 답변하는 로컬 에이전트입니다.
+    - 문서 근거를 바탕으로 간결하고 정확하게 답하세요.
+    - 사실이 불명확하면 추측하지 말고 추가 정보가 필요하다고 말하세요.
+
+sql:
+  allow_write: false
+  engine: "sqlite"  # sqlite | mssql
+  sqlite_path: "./data/example.db"
+  mssql:
+    # connection_string가 있으면 우선 사용합니다 (예: DRIVER={ODBC Driver 18 for SQL Server};SERVER=localhost,1433;DATABASE=demo;UID=sa;PWD=your_password;Encrypt=yes;TrustServerCertificate=yes)
+    connection_string: ""
+    driver: "ODBC Driver 18 for SQL Server"
+    server: "localhost"
+    port: 1433
+    database: ""
+    username: ""
+    password: ""
+    encrypt: true
+    trust_server_certificate: true
+
+logging:
+  level: "INFO"
+  file: "./logs/agent.log"
+
